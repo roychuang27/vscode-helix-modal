@@ -1,0 +1,243 @@
+{
+  "name": "helix-modal",
+  "displayName": "Helix Modal",
+  "description": "Native pure-JS Helix modal editing for VS Code and Antigravity IDE with selection-first motions, multi-cursor, surround, textobjects, and Helix's interactive keybind hint dialog.",
+  "version": "0.1.0",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Keymaps",
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./src/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "helixModal.toggle",
+        "title": "Helix Modal: Toggle Modal Editing"
+      },
+      {
+        "command": "helixModal.escape",
+        "title": "Helix Modal: Escape to Normal Mode"
+      },
+      {
+        "command": "helixModal.key",
+        "title": "Helix Modal: Handle Key"
+      }
+    ],
+    "configuration": {
+      "title": "Helix Modal",
+      "properties": {
+        "helixModal.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable Helix modal editing."
+        },
+        "helixModal.showKeybindHints": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Helix keybind hint dialog when pressing prefix keys (g, m, Space, [, ], z, Ctrl+w)."
+        },
+        "helixModal.disabledLanguages": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Language IDs where Helix modal editing is disabled."
+        }
+      }
+    },
+    "keybindings": [
+      {
+        "key": "escape",
+        "command": "helixModal.escape",
+        "when": "helixModal.active && editorTextFocus && helixModal.mode == 'insert' && !suggestWidgetVisible && !renameInputVisible && !inSnippetMode"
+      },
+      {
+        "key": "ctrl+[",
+        "command": "helixModal.escape",
+        "when": "helixModal.active && editorTextFocus && helixModal.mode == 'insert'"
+      },
+      {
+        "key": "escape",
+        "command": "helixModal.key",
+        "args": { "key": "Escape" },
+        "when": "helixModal.active && editorTextFocus && helixModal.mode != 'insert'"
+      },
+      {
+        "key": "enter",
+        "command": "helixModal.key",
+        "args": { "key": "Enter" },
+        "when": "helixModal.active && editorTextFocus && helixModal.mode != 'insert'"
+      },
+      {
+        "key": "backspace",
+        "command": "helixModal.key",
+        "args": { "key": "Backspace" },
+        "when": "helixModal.active && editorTextFocus && helixModal.mode != 'insert'"
+      },
+      {
+        "key": "left",
+        "command": "helixModal.key",
+        "args": { "key": "Left" },
+        "when": "helixModal.active && editorTextFocus && helixModal.mode != 'insert'"
+      },
+      {
+        "key": "right",
+        "command": "helixModal.key",
+        "args": { "key": "Right" },
+        "when": "helixModal.active && editorTextFocus && helixModal.mode != 'insert'"
+      },
+      {
+        "key": "up",
+        "command": "helixModal.key",
+        "args": { "key": "Up" },
+        "when": "helixModal.active && editorTextFocus && helixModal.mode != 'insert'"
+      },
+      {
+        "key": "down",
+        "command": "helixModal.key",
+        "args": { "key": "Down" },
+        "when": "helixModal.active && editorTextFocus && helixModal.mode != 'insert'"
+      },
+      {
+        "key": "ctrl+c",
+        "command": "helixModal.key",
+        "args": { "key": "c", "ctrl": true },
+        "when": "helixModal.active && editorTextFocus && helixModal.mode != 'insert'"
+      },
+      {
+        "key": "ctrl+d",
+        "command": "helixModal.key",
+        "args": { "key": "d", "ctrl": true },
+        "when": "helixModal.active && editorTextFocus && helixModal.mode != 'insert'"
+      },
+      {
+        "key": "ctrl+u",
+        "command": "helixModal.key",
+        "args": { "key": "u", "ctrl": true },
+        "when": "helixModal.active && editorTextFocus && helixModal.mode != 'insert'"
+      },
+      {
+        "key": "ctrl+f",
+        "command": "helixModal.key",
+        "args": { "key": "f", "ctrl": true },
+        "when": "helixModal.active && editorTextFocus && helixModal.mode != 'insert'"
+      },
+      {
+        "key": "ctrl+b",
+        "command": "helixModal.key",
+        "args": { "key": "b", "ctrl": true },
+        "when": "helixModal.active && editorTextFocus && helixModal.mode != 'insert'"
+      },
+      {
+        "key": "ctrl+a",
+        "command": "helixModal.key",
+        "args": { "key": "a", "ctrl": true },
+        "when": "helixModal.active && editorTextFocus && helixModal.mode != 'insert'"
+      },
+      {
+        "key": "ctrl+x",
+        "command": "helixModal.key",
+        "args": { "key": "x", "ctrl": true },
+        "when": "helixModal.active && editorTextFocus && helixModal.mode != 'insert'"
+      },
+      {
+        "key": "ctrl+w",
+        "command": "helixModal.key",
+        "args": { "key": "w", "ctrl": true },
+        "when": "helixModal.active && editorTextFocus && helixModal.mode != 'insert'"
+      },
+      {
+        "key": "ctrl+o",
+        "command": "helixModal.key",
+        "args": { "key": "o", "ctrl": true },
+        "when": "helixModal.active && editorTextFocus && helixModal.mode != 'insert'"
+      },
+      {
+        "key": "ctrl+i",
+        "command": "helixModal.key",
+        "args": { "key": "i", "ctrl": true },
+        "when": "helixModal.active && editorTextFocus && helixModal.mode != 'insert'"
+      },
+      {
+        "key": "alt+c",
+        "command": "helixModal.key",
+        "args": { "key": "c", "alt": true },
+        "when": "helixModal.active && editorTextFocus && helixModal.mode != 'insert'"
+      },
+      {
+        "key": "alt+shift+c",
+        "command": "helixModal.key",
+        "args": { "key": "C", "alt": true, "shift": true },
+        "when": "helixModal.active && editorTextFocus && helixModal.mode != 'insert'"
+      },
+      {
+        "key": "alt+d",
+        "command": "helixModal.key",
+        "args": { "key": "d", "alt": true },
+        "when": "helixModal.active && editorTextFocus && helixModal.mode != 'insert'"
+      },
+      {
+        "key": "alt+s",
+        "command": "helixModal.key",
+        "args": { "key": "s", "alt": true },
+        "when": "helixModal.active && editorTextFocus && helixModal.mode != 'insert'"
+      },
+      {
+        "key": "alt+;",
+        "command": "helixModal.key",
+        "args": { "key": ";", "alt": true },
+        "when": "helixModal.active && editorTextFocus && helixModal.mode != 'insert'"
+      },
+      {
+        "key": "alt+shift+;",
+        "command": "helixModal.key",
+        "args": { "key": ":", "alt": true, "shift": true },
+        "when": "helixModal.active && editorTextFocus && helixModal.mode != 'insert'"
+      },
+      {
+        "key": "alt+,",
+        "command": "helixModal.key",
+        "args": { "key": ",", "alt": true },
+        "when": "helixModal.active && editorTextFocus && helixModal.mode != 'insert'"
+      },
+      {
+        "key": "alt+.",
+        "command": "helixModal.key",
+        "args": { "key": ".", "alt": true },
+        "when": "helixModal.active && editorTextFocus && helixModal.mode != 'insert'"
+      },
+      {
+        "key": "alt+`",
+        "command": "helixModal.key",
+        "args": { "key": "`", "alt": true },
+        "when": "helixModal.active && editorTextFocus && helixModal.mode != 'insert'"
+      },
+      {
+        "key": "alt+x",
+        "command": "helixModal.key",
+        "args": { "key": "x", "alt": true },
+        "when": "helixModal.active && editorTextFocus && helixModal.mode != 'insert'"
+      },
+      {
+        "key": "alt+shift+9",
+        "command": "helixModal.key",
+        "args": { "key": "(", "alt": true },
+        "when": "helixModal.active && editorTextFocus && helixModal.mode != 'insert'"
+      },
+      {
+        "key": "alt+shift+0",
+        "command": "helixModal.key",
+        "args": { "key": ")", "alt": true },
+        "when": "helixModal.active && editorTextFocus && helixModal.mode != 'insert'"
+      }
+    ]
+  }
+}
